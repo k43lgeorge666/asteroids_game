@@ -19,8 +19,8 @@ npx serve .
 All game logic is in `game.js`, loaded as a classic script (not an ES module, so opening it via `file://` works).
 
 - **Loop:** `loop()` computes `dt` in seconds (capped at 0.05), then calls `update(dt)` and `draw()`. Speeds are in px/s and timers in seconds, so scale by `dt`. Exception: the ship's `DRAG` is applied per frame, which makes its handling depend on the refresh rate.
-- **State:** module-level `let` variables (`ship`, `bullets`, `asteroids`, `particles`, `score`, `lives`, `level`, `state`), set up by `initGame()`. `state` is `'playing' | 'dead' | 'gameover'`; `update()` returns early for the last two, so anything that must keep moving in those states has to be updated in each branch.
-- **Entities:** `Ship`, `Bullet`, `Asteroid` and `Particle` share an informal interface: `update(dt)`, `draw()` and a `dead` flag. Entities are removed by marking `dead` and filtering the array in `update()`. A new entity type needs its array initialised in `initGame()`, handled in `nextLevel()`, and wired into both `update()` and `draw()`.
+- **State:** module-level `let` variables (`ship`, `bullets`, `asteroids`, `particles`, `powerUps`, `tripleShotTimer`, `killsUntilPowerUp`, `score`, `lives`, `level`, `state`), set up by `initGame()`. `state` is `'playing' | 'dead' | 'gameover'`; `update()` returns early for the last two, so anything that must keep moving in those states has to be updated in each branch.
+- **Entities:** `Ship`, `Bullet`, `Asteroid`, `Particle` and `PowerUp` share an informal interface: `update(dt)`, `draw()` and a `dead` flag. Entities are removed by marking `dead` and filtering the array in `update()`. A new entity type needs its array initialised in `initGame()`, handled in `nextLevel()`, and wired into both `update()` and `draw()`.
 - **Asteroid sizes:** `size` (3 large, 2 medium, 1 small) indexes the `RADII`, `SPEEDS` and `POINTS` tables; index 0 is unused.
 - **Toroidal space:** positions go through `wrap()` (particles don't), but `dist()` is plain Euclidean, so collisions are not detected across screen edges.
 - **Input:** `keys[code]` is for held keys; `pressed(code)` is for single presses and consumes the press when read, so call it only once per press.
@@ -29,4 +29,4 @@ All game logic is in `game.js`, loaded as a classic script (not an ES module, so
 ## Conventions
 
 - Code comments and on-screen text are mostly in Spanish; identifiers are in English.
-- The README mentions power-ups and a "estrella fugaz" (shooting star) asteroid, but neither is implemented.
+- The only power-up is the triple shot (once per game). The README also mentions a "estrella fugaz" (shooting star) asteroid, which is not implemented.
